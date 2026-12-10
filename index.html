@@ -1,471 +1,313 @@
 <!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GrafFischer – Design & Entwicklung aus einer Hand</title>
-    <link rel="icon" type="image/png" href="2026_Logo.png">
-    <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <!-- ============================================================
-       NAVIGATION
-  ============================================================ -->
-    <header class="nav" id="nav">
-      <div class="nav__inner">
-        <a href="#home" class="nav__logo">
-          <img src="2026_Logo.png" alt="" />
-        </a>
+<html lang="de" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GrafFischer – Design & Entwicklung aus einer Hand</title>
+<meta name="description" content="Grafikbüro in Sigmaringen für Logoentwicklung, Print und Web: Konzeption und Umsetzung aus einer Hand.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GrafFischer – Design & Entwicklung aus einer Hand">
+<meta property="og:description" content="Ihr kompetentes Grafikbüro für Werbung, Marketing und Design in Sigmaringen.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/logo.png">
+<meta name="theme-color" content="#eeecea">
+<link rel="canonical" href="https://graf-fischer.de/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #eeecea; --p-surface: #e4e1dd; --p-ink: #333231; --p-muted: #625f5b;
+  --p-accent: #5c6b54; --p-accent-ink: #ffffff; --p-action: #5c6b54; --p-action-ink: #ffffff;
+  --p-inv-bg: #333231; --p-inv-surface: #3e3d3c; --p-inv-ink: #eeecea; --p-inv-muted: #adaba9;
+  --p-inv-accent: #eeecea; --p-inv-accent-ink: #333231; --p-inv-action: #eeecea; --p-inv-action-ink: #333231;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<!-- page CSS: only what the kit lacks -->
+<style>
+  /* the client's own wordmark in the nav and the footer */
+  .nav__logo img { display: block; height: 22px; width: auto; }
+  .footer .nav__logo img { height: 28px; }
+  @media (max-width: 639px) { .nav__logo img { height: 18px; } }
 
-        <nav class="nav__links" aria-label="Hauptnavigation">
-          <a href="#about" class="nav__link">Über uns</a>
-          <a href="#services" class="nav__link">Leistungen</a>
-          <a href="#portfolio" class="nav__link">Portfolio</a>
-          <a href="#process" class="nav__link">Prozess</a>
-          <a href="#contact" class="nav__link nav__link--cta">Kontakt</a>
-        </nav>
+  /* the running head on the right of each section head, like a print folio */
+  .folio { font-size: var(--t-label); font-weight: 500; color: var(--muted); margin: var(--s-3) 0 0; }
 
-        <button
-          class="nav__hamburger"
-          id="hamburger"
-          aria-label="Menü öffnen"
-          aria-expanded="false"
-        >
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+  /* about: the person and the three figures as one ruled column */
+  .person-big { margin: 0; font: var(--display-weight) var(--t-h2)/1.05 var(--font-display); letter-spacing: var(--display-tracking); }
+  .person-role { margin: var(--s-3) 0 0; color: var(--muted); font-size: var(--t-lead); }
+  .figures { margin: var(--s-8) 0 0; padding: 0; display: grid; }
+  .figures > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--s-4); padding: var(--s-4) 0; border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); }
+  .figures > div:last-child { border-bottom: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); }
+  .figures dt { font-size: var(--t-body); color: var(--muted); }
+  .figures dd { margin: 0; font: var(--display-weight) var(--t-stat)/1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
 
-      <div class="nav__drawer" id="drawer" aria-hidden="true">
-        <a href="#about" class="nav__drawer-link">Über uns</a>
-        <a href="#services" class="nav__drawer-link">Leistungen</a>
-        <a href="#portfolio" class="nav__drawer-link">Portfolio</a>
-        <a href="#process" class="nav__drawer-link">Prozess</a>
-        <a href="#contact" class="nav__drawer-link">Kontakt</a>
-      </div>
-    </header>
+  .about-body { margin: 0; font: var(--display-weight) var(--t-h3)/1.35 var(--font-display); letter-spacing: -0.015em; max-width: 30ch; }
+  /* services: a ruled list, name left, text right */
+  .svc { list-style: none; margin: 0; padding: 0; }
+  .svc li { padding: var(--s-4) 0; border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); }
+  .svc li:last-child { border-bottom: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); }
+  .svc h3 { margin: 0 0 var(--s-2); font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+  .svc p { margin: 0; font-size: var(--t-body); line-height: 1.6; max-width: 52ch; }
+  .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: 540px; background: var(--surface); }
+  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  @media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
 
-    <main>
-      <!-- ============================================================
-         HERO
-    ============================================================ -->
-      <section class="hero" id="home">
-        <div class="hero__bg-text" aria-hidden="true">Graf</div>
+  /* work: the filter as quiet text buttons, the grid of six */
+  .filter { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
+  .filter button { font: 500 var(--t-small)/1 var(--font-text); color: var(--muted); background: none; border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent); border-radius: 999px; height: 44px; padding: 0 var(--s-5); cursor: pointer; }
+  .filter button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+  .work { row-gap: var(--s-5); }
+  .work figure { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: 246px; background: #fff; }
+  .work figure img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .work figure.is-logo img { object-fit: contain; padding: 12% 14%; }
+  .work figure:hover img { transform: scale(1.03); }
+  .work [hidden] { display: none; }
+  @media (max-width: 1023px) and (min-width: 640px) { .work > figure { grid-column: span 6; } }
+  @media (max-width: 639px) { .work figure { height: auto; aspect-ratio: 16 / 10; } }
 
-        <div class="hero__content">
-          <p class="hero__eyebrow reveal">
-            Ihr kompetentes Grafikbüro für Werbung, Marketing und Design
-          </p>
-          <h1 class="hero__headline reveal">
-            Fullservice<br />
-            <em>aus einer Hand.</em>
-          </h1>
-          <p class="hero__sub reveal">
-            Sie benötigen professionelle und individuelle Lösungen für Ihr
-            Business und Unterstützung in der Vermarktung Ihrer Produkte und
-            Dienstleistungen? <br />Das Grafikbüro GrafFischer ist Ihr Partner
-            für einen gelungenen Auftritt im Print- und im Onlinebereich. Ich
-            unterstütze Sie gerne bei allen Anliegen rund um Konzeption und
-            Umsetzung Ihrer Projekte.
-          </p>
-          <div class="hero__actions reveal">
-            <a href="#portfolio" class="btn btn--primary">Projekte</a>
-            <a href="#contact" class="btn btn--ghost">Gemeinsam durchstarten</a>
-          </div>
-        </div>
+  /* voices: three quotes side by side */
+  .voices blockquote { margin: 0; font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: -0.01em; }
+  .voices .grid { align-items: stretch; }
+  .voices figure { display: flex; flex-direction: column; }
+  .voices .person { margin-top: auto; padding-top: var(--s-5); display: block; font-size: var(--t-small); }
+  .voices .person strong { display: block; font-weight: 500; }
+  .voices .person span { color: var(--muted); }
+  .voices figure { margin: 0; min-height: 360px; padding-top: var(--s-5); border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); }
 
-        <div class="hero__badge reveal">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <path
-              id="circlePath"
-              d="M 60,60 m -45,0 a 45,45 0 1,1 90,0 a 45,45 0 1,1 -90,0"
-              fill="none"
-            />
-            <text>
-              <textPath href="#circlePath" startOffset="0%">
-                Mutter & Sohn · Design & Code · Sigmaringen ·&nbsp;
-              </textPath>
-            </text>
-          </svg>
-          <span class="hero__badge-center">✦</span>
-        </div>
+  @media (max-width: 639px) {
+    .hero--split .hero__media { min-height: 150px !important; }
+    .hero .hero__lead { font-size: 16px; line-height: 1.45; }
+  }
+  /* contact: address lines and hours */
+  .contact-lines { font-style: normal; margin-top: var(--s-6); display: grid; gap: var(--s-2); font-size: var(--t-lead); }
+  .contact-hours { margin-top: var(--s-6); }
+  .contact-hours p { margin: 0; }
+  .contact-hours .t-label { color: var(--muted); margin-bottom: var(--s-1); }
+  .form-panel { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-7); }
+    #close-h + p { margin-top: var(--s-5); }
+  .form-panel textarea { min-height: 120px; resize: vertical; }
+  @media (max-width: 639px) { .form-panel { padding: var(--s-5); } }
+</style>
+</head>
+<body>
+<!-- type: service (a graphic design studio in Sigmaringen: logos, print, web)
+     deal: hero split, nav-split, close: the contact section (close-type dealt; the client's contact block takes its place),
+     footer-columns, rhythm surface-pairs, buttons arrow, mark: the client's own wordmark (replaces the dealt ring)
+     palette three-stones (a stone ground like uncoated paper stock, the muted olive of a printed spot colour), type host
+     moments: picture-develops on the flyer detail in #services -->
 
-        <div class="hero__scroll-hint" aria-hidden="true">
-          <span>Scroll</span>
-          <div class="hero__scroll-line"></div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-         ÜBER UNS
-    ============================================================ -->
-      <section class="about" id="about">
-        <div class="container">
-          <div class="about__grid">
-            <div class="about__visual">
-              <div class="about__card about__card--mom reveal">
-                <div class="about__card-img about__card-img--mom">
-                  <span class="about__card-initial">B</span>
-                </div>
-                <div class="about__card-info">
-                  <h3>Birgit Fischer</h3>
-                  <p>Mediengestalterin &amp; Dipl. Betriebswirtin</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="about__text">
-              <p class="section__eyebrow reveal">Über mich</p>
-              <h2 class="section__headline reveal">
-                Ideen mit<br />
-                <em>Leidenschaft und Verstand.</em>
-              </h2>
-              <p class="about__body reveal">
-                Als ausgebildete Grafikerin und diplomierte Betriebswirtin habe
-                ich bereits mehrere Jahre Berufserfahrung gesammelt - sowohl auf
-                der kreativen, als auch auf der beratenden, konzeptionellen
-                Seite. Diese Kombination ermöglicht es mir, Ihnen alle
-                Leistungen eines Grafikbüros aus einer Hand professionell
-                anbieten zu können.
-              </p>
-
-              <div class="about__stats reveal">
-                <div class="stat">
-                  <span class="stat__num" data-target="25">25</span>
-                  <span class="stat__label">Jahre Erfahrung</span>
-                </div>
-                <div class="stat">
-                  <span class="stat__num" data-target="150">150+</span>
-                  <span class="stat__label">Projekte</span>
-                </div>
-                <div class="stat">
-                  <span class="stat__num" data-target="50">50+</span>
-                  <span class="stat__label">Zufriedene Kunden</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-         LEISTUNGEN
-    ============================================================ -->
-      <section class="services" id="services">
-        <div class="container">
-          <p class="section__eyebrow reveal">Unser Portfolio</p>
-          <h2 class="section__headline reveal">Leistungen aus einer Hand</h2>
-
-          <div class="services__grid">
-            <article class="service-card reveal">
-              <div class="service-card__icon">◇</div>
-              <h3 class="service-card__title">Logoentwicklung</h3>
-              <p class="service-card__body">
-                Das Gesicht Ihres Unternehmens. Ich entwickle unverwechselbare
-                Markenzeichen, die Identität stiften, Vertrauen aufbauen und
-                Ihre Werte auf den ersten Blick kommunizieren.
-              </p>
-            </article>
-
-            <article class="service-card reveal">
-              <div class="service-card__icon">◈</div>
-              <h3 class="service-card__title">Print</h3>
-              <p class="service-card__body">
-                Von der Visitenkarte bis zur aufwendigen Broschüre: Ich
-                gestalten Print-Medien, die man gerne in die Hand nimmt – mit
-                dem Auge für Ästhetik und jahrelanger Erfahrung in der
-                Druckvorstufe.
-              </p>
-            </article>
-
-            <article class="service-card reveal">
-              <div class="service-card__icon">○</div>
-              <h3 class="service-card__title">Web</h3>
-              <p class="service-card__body">
-                Digitales Design trifft auf sauberen Code. Wir entwickeln
-                Websites, die nicht nur überzeugen, sondern auch performant,
-                sicher und für mobile Geräte optimiert sind – direkt vom
-                Entwickler.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-         PORTFOLIO
-    ============================================================ -->
-      <section class="portfolio" id="portfolio">
-        <div class="container">
-          <p class="section__eyebrow reveal">Referenzen</p>
-          <h2 class="section__headline reveal">Arbeitsbeispiele</h2>
-
-          <div
-            class="portfolio__filter reveal"
-            role="group"
-            aria-label="Portfolio filtern"
-          >
-            <button class="filter-btn active" data-filter="all">Alle</button>
-            <button class="filter-btn" data-filter="logo">
-              Logoentwicklung
-            </button>
-            <button class="filter-btn" data-filter="print">Print</button>
-            <button class="filter-btn" data-filter="web">
-              Web & Digitales
-            </button>
-          </div>
-
-          <div class="portfolio__grid">
-            <article class="portfolio-item reveal" data-cat="logo">
-              <div class="portfolio-item__img portfolio-item__img--1">
-                <img src="Logo_Huthmacher.jpg" alt="" />
-              </div>
-            </article>
-
-            <article class="portfolio-item reveal" data-cat="print">
-              <div class="portfolio-item__img portfolio-item__img--2">
-                <img src="SK_Jahreskonzert.jpg" alt="" />
-              </div>
-            </article>
-
-            <article class="portfolio-item reveal" data-cat="web">
-              <div class="portfolio-item__img portfolio-item__img--3">
-                <img src="Referenz-website2.JPG" alt="">
-              </div>
-            </article>
-
-            <article class="portfolio-item reveal" data-cat="print">
-              <div class="portfolio-item__img portfolio-item__img--4">
-                <img src="HP_Image_Page_3.jpg" alt="" />
-              </div>
-            </article>
-
-            <article class="portfolio-item reveal" data-cat="logo">
-              <div class="portfolio-item__img portfolio-item__img--5">
-                <img src="Lieblingsgewuerz.jpg" alt="" />
-              </div>
-            </article>
-
-            <article class="portfolio-item reveal" data-cat="web">
-              <div class="portfolio-item__img portfolio-item__img--6">
-                <img src="Referenz-website1.JPG" alt="">
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-         TESTIMONIALS
-    ============================================================ -->
-      <section class="testimonials">
-        <div class="container">
-          <p class="section__eyebrow reveal">Stimmen unserer Kunden</p>
-          <div class="testimonials__slider" id="testimonialSlider">
-            <blockquote class="testimonial active">
-              <p class="testimonial__quote">
-                „Die Zusammenarbeit mit GrafFischer ist absolut professionell.
-                Birgit hat unser gesamtes Erscheinungsbild zeitlos und präzise
-                gestaltet – ein echter Gewinn für unsere Marke."
-              </p>
-              <footer>
-                <strong>Kundenreferenz</strong>
-                <span>Logo & Corporate Identity</span>
-              </footer>
-            </blockquote>
-
-            <blockquote class="testimonial">
-              <p class="testimonial__quote">
-                „Kreativität trifft auf echte Web-Expertise. Dass wir Design und
-                Programmierung hier aus einer Hand bekommen, hat uns viel Zeit
-                gespart und das Ergebnis ist absolut stimmig."
-              </p>
-              <footer>
-                <strong>Kundenreferenz</strong>
-                <span>Fullservice (Print & Web)</span>
-              </footer>
-            </blockquote>
-
-            <blockquote class="testimonial">
-              <p class="testimonial__quote">
-                „Unsere Website ist jetzt nicht nur modern und schnell, sondern
-                auch technisch perfekt umgesetzt. Das Team aus Mutter & Sohn
-                arbeitet Hand in Hand – ein tolles, persönliches Erlebnis."
-              </p>
-              <footer>
-                <strong>Kundenreferenz</strong>
-                <span>Webdesign & Entwicklung</span>
-              </footer>
-            </blockquote>
-          </div>
-
-          <div
-            class="testimonials__dots"
-            id="testimonialDots"
-            aria-label="Testimonial Navigation"
-          >
-            <button
-              class="dot active"
-              data-index="0"
-              aria-label="Testimonial 1"
-            ></button>
-            <button
-              class="dot"
-              data-index="1"
-              aria-label="Testimonial 2"
-            ></button>
-            <button
-              class="dot"
-              data-index="2"
-              aria-label="Testimonial 3"
-            ></button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-         KONTAKT
-    ============================================================ -->
-      <section class="contact" id="contact">
-        <div class="container">
-          <div class="contact__grid">
-            <div class="contact__info">
-              <p class="section__eyebrow reveal">Kontakt</p>
-              <h2 class="section__headline reveal">
-                Lassen Sie uns<br />
-                <em>ins Gespräch kommen.</em>
-              </h2>
-              <p class="contact__body reveal">
-                Haben Sie ein Projekt im Kopf oder erste Fragen? Wir freuen uns
-                darauf, Sie kennenzulernen. Senden Sie uns eine Nachricht – wir
-                melden uns schnellstmöglich bei Ihnen zurück, um alles Weitere
-                zu besprechen.
-              </p>
-
-              <address class="contact__address reveal">
-                <p>📍 Brenzkoferberg 6, 72488 Sigmaringen</p>
-                <p>
-                  ✉️
-                  <a href="mailto:info@graf-fischer.de">info@graf-fischer.de</a>
-                </p>
-                <p>📱 <a href="tel:+4917684726063">0176 / 847 260 63</a></p>
-              </address>
-
-              <div class="contact__hours reveal">
-                <p class="contact__hours-label">Telefonisch für Sie da:</p>
-                <p>Montag – Freitag &nbsp;|&nbsp; 14:00 – 18:00 Uhr</p>
-              </div>
-            </div>
-
-            <form
-              class="contact__form reveal"
-              id="contactForm"
-              action="https://api.web3forms.com/submit"
-              method="POST"
-              novalidate
-            >
-              <input
-                type="hidden"
-                name="access_key"
-                value="206fa1a9-2329-4220-b079-cf2f64080fba"
-              />
-              <input
-                type="hidden"
-                name="subject"
-                value="Neue Anfrage über die Website"
-              />
-              <input
-                type="hidden"
-                name="from_name"
-                value="GrafFischer Website-Formular"
-              />
-
-              <div class="form-group">
-                <label for="name">Name *</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  placeholder="Wie dürfen wir Sie ansprechen?"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label for="email">E-Mail *</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="Ihre E-Mail-Adresse"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label for="subject">Betreff</label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  placeholder="Worum geht es bei Ihrem Projekt?"
-                />
-              </div>
-              <div class="form-group">
-                <label for="message">Nachricht *</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="5"
-                  placeholder="Erzählen Sie uns kurz, was wir für Sie tun können …"
-                  required
-                ></textarea>
-              </div>
-
-              <button type="submit" class="btn btn--primary btn--full">
-                Nachricht senden ✦
-              </button>
-              <p class="form__success" id="formSuccess" aria-live="polite"></p>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ============================================================
-       FOOTER
-  ============================================================ -->
-    <footer class="footer">
-      <div class="container footer__inner">
-        <img src="2026_Logo.png" alt="" class="footer__logo" />
-        <p class="footer__copy">
-          © 2026 GrafFischer – Design & Code von Birgit & [Dein Name] Fischer.
-          Alle Rechte vorbehalten.
-        </p>
-        <div class="footer__links">
-          <a
-            href="https://graf-fischer.de/impressum"
-            target="_blank"
-            rel="noopener"
-            >Impressum</a
-          >
-          <a
-            href="https://graf-fischer.de/datenschutz"
-            target="_blank"
-            rel="noopener"
-            >Datenschutz</a
-          >
-        </div>
-      </div>
-    </footer>
-
-    <button class="scroll-top" id="scrollTop" aria-label="Nach oben scrollen">
-      ↑
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Zum Inhalt</a>
+    <nav class="nav__links" aria-label="Hauptnavigation">
+      <div class="nav__item"><a class="nav__link" href="#about">Über uns</a></div>
+      <div class="nav__item"><a class="nav__link" href="#services">Leistungen</a></div>
+      <div class="nav__item"><a class="nav__link" href="#portfolio">Portfolio</a></div>
+    </nav>
+    <a class="nav__logo" href="#top"><img src="img/logo.png" alt="GrafFischer" width="421" height="85"></a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#contact">Kontakt</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü öffnen">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
+  </div>
+</header>
 
-    <script src="script.js"></script>
-  </body>
+<main id="top">
+  <section class="hero hero--split" id="home" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Ihr kompetentes Grafikbüro für Werbung, Marketing und Design</p>
+        <h1 id="hero-h">Fullservice aus einer Hand.</h1>
+        <p class="hero__lead">Sie benötigen professionelle und individuelle Lösungen für Ihr Business und Unterstützung in der Vermarktung Ihrer Produkte und Dienstleistungen? Das Grafikbüro GrafFischer ist Ihr Partner für einen gelungenen Auftritt im Print- und im Onlinebereich. Ich unterstütze Sie gerne bei allen Anliegen rund um Konzeption und Umsetzung Ihrer Projekte.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#contact">Gemeinsam durchstarten<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#portfolio">Projekte</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="img/maskulinum-detail.jpg" alt="Broschürenseite für den Herrensalon Maskulinum: Lounge mit Chesterfieldsofa und Schriftzug „Reine Männersache“" width="875" height="875" style="--ly-pos: 0% 50%" fetchpriority="high" data-source="client" data-subject="print work">
+        <div class="ly-float ly-float--tr">
+          <div class="ly-float__row"><span class="ly-live">Sigmaringen</span></div>
+          <div class="ly-float__title">Mutter &amp; Sohn · Design &amp; Code</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="about-h">Ideen mit Leidenschaft und Verstand.</h2>
+        <p class="folio">Über mich</p>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6">
+          <p class="about-body">Als ausgebildete Grafikerin und diplomierte Betriebswirtin habe ich bereits mehrere Jahre Berufserfahrung gesammelt - sowohl auf der kreativen, als auch auf der beratenden, konzeptionellen Seite. Diese Kombination ermöglicht es mir, Ihnen alle Leistungen eines Grafikbüros aus einer Hand professionell anbieten zu können.</p>
+        </div>
+        <div class="span-6 start-7">
+          <p class="person-big">Birgit Fischer</p>
+          <p class="person-role">Mediengestalterin &amp; Dipl. Betriebswirtin</p>
+          <dl class="figures">
+            <div><dt>Jahre Erfahrung</dt><dd>25</dd></div>
+            <div><dt>Projekte</dt><dd>150+</dd></div>
+            <div><dt>Zufriedene Kunden</dt><dd>50+</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h">Leistungen aus einer Hand</h2>
+        <p class="folio">Unser Portfolio</p>
+      </div>
+      <div class="grid grid--top">
+        <ul class="svc span-6">
+          <li>
+            <h3>Logoentwicklung</h3>
+            <p>Das Gesicht Ihres Unternehmens. Ich entwickle unverwechselbare Markenzeichen, die Identität stiften, Vertrauen aufbauen und Ihre Werte auf den ersten Blick kommunizieren.</p>
+          </li>
+          <li>
+            <h3>Print</h3>
+            <p>Von der Visitenkarte bis zur aufwendigen Broschüre: Ich gestalten Print-Medien, die man gerne in die Hand nimmt – mit dem Auge für Ästhetik und jahrelanger Erfahrung in der Druckvorstufe.</p>
+          </li>
+          <li>
+            <h3>Web</h3>
+            <p>Digitales Design trifft auf sauberen Code. Wir entwickeln Websites, die nicht nur überzeugen, sondern auch performant, sicher und für mobile Geräte optimiert sind – direkt vom Entwickler.</p>
+          </li>
+        </ul>
+        <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="img/stadtkapelle-detail.jpg" alt="Flyer zum Jahreskonzert der Stadtkapelle Sigmaringen: gelbe Ehrungsseite, Gruppenfoto des Orchesters und „Spiel mit!“" width="745" height="794" loading="lazy" data-source="client" data-subject="print work"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="portfolio" aria-labelledby="portfolio-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="portfolio-h">Arbeitsbeispiele</h2>
+        <div class="filter" role="group" aria-label="Portfolio filtern">
+          <button type="button" data-filter="all" aria-pressed="true">Alle</button>
+          <button type="button" data-filter="logo" aria-pressed="false">Logoentwicklung</button>
+          <button type="button" data-filter="print" aria-pressed="false">Print</button>
+          <button type="button" data-filter="web" aria-pressed="false">Web &amp; Digitales</button>
+        </div>
+      </div>
+      <div class="grid work">
+        <figure class="span-5" data-cat="print"><img src="img/maskulinum-broschuere.jpg" alt="Doppelseite der Broschüre für den Herrensalon Maskulinum von haarprojekt" width="1749" height="875" loading="lazy" data-source="client" data-subject="print work"></figure>
+        <figure class="span-3 is-logo" data-cat="logo"><img src="img/logo-huthmacher.jpg" alt="Logo der Konditorei &amp; Confiserie Huthmacher" width="1241" height="591" loading="lazy" data-source="client" data-subject="logo"></figure>
+        <figure class="span-4" data-cat="web"><img src="img/web-exzellenz.jpg" alt="Startseite der Website „exzellenz.“ für Webdesign und Entwicklung" width="1905" height="928" loading="lazy" data-source="client" data-subject="website"></figure>
+        <figure class="span-4" data-cat="web"><img src="img/web-alte-eiche.jpg" alt="Startseite der Website des Restaurants Alte Eiche" width="1907" height="924" loading="lazy" data-source="client" data-subject="website"></figure>
+        <figure class="span-3 is-logo" data-cat="logo"><img src="img/logo-lieblingsgewuerz.jpg" alt="Logo von Lieblingsgewürz" width="804" height="532" loading="lazy" data-source="client" data-subject="logo"></figure>
+        <figure class="span-5" data-cat="print"><img src="img/stadtkapelle-flyer.jpg" alt="Faltflyer zum Jahreskonzert der Stadtkapelle Sigmaringen" width="1123" height="794" loading="lazy" data-source="client" data-subject="print work"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section voices" id="stimmen" style="--hm: 2" aria-labelledby="voices-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="voices-h">Stimmen unserer Kunden</h2>
+        <p class="folio">Referenzen</p>
+      </div>
+      <div class="grid grid--top">
+        <figure class="span-4">
+          <blockquote>„Die Zusammenarbeit mit GrafFischer ist absolut professionell. Birgit hat unser gesamtes Erscheinungsbild zeitlos und präzise gestaltet – ein echter Gewinn für unsere Marke.“</blockquote>
+          <div class="person"><strong>Kundenreferenz</strong><span>Logo &amp; Corporate Identity</span></div>
+        </figure>
+        <figure class="span-4">
+          <blockquote>„Kreativität trifft auf echte Web-Expertise. Dass wir Design und Programmierung hier aus einer Hand bekommen, hat uns viel Zeit gespart und das Ergebnis ist absolut stimmig.“</blockquote>
+          <div class="person"><strong>Kundenreferenz</strong><span>Fullservice (Print &amp; Web)</span></div>
+        </figure>
+        <figure class="span-4">
+          <blockquote>„Unsere Website ist jetzt nicht nur modern und schnell, sondern auch technisch perfekt umgesetzt. Das Team aus Mutter &amp; Sohn arbeitet Hand in Hand – ein tolles, persönliches Erlebnis.“</blockquote>
+          <div class="person"><strong>Kundenreferenz</strong><span>Webdesign &amp; Entwicklung</span></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="grid grid--top">
+        <div class="span-6">
+          <h2 id="close-h">Lassen Sie uns ins Gespräch kommen.</h2>
+          <p class="measure">Haben Sie ein Projekt im Kopf oder erste Fragen? Wir freuen uns darauf, Sie kennenzulernen. Senden Sie uns eine Nachricht – wir melden uns schnellstmöglich bei Ihnen zurück, um alles Weitere zu besprechen.</p>
+          <address class="contact-lines">
+            <span>Brenzkoferberg 6, 72488 Sigmaringen</span>
+            <a class="link" href="mailto:info@graf-fischer.de">info@graf-fischer.de</a>
+            <a class="link" href="tel:+4917684726063">0176 / 847 260 63</a>
+          </address>
+          <div class="contact-hours">
+            <p class="t-label">Telefonisch für Sie da:</p>
+            <p>Montag – Freitag &nbsp;|&nbsp; 14:00 – 18:00 Uhr</p>
+          </div>
+        </div>
+        <div class="span-6 start-7 form-panel">
+          <form class="form" action="https://api.web3forms.com/submit" method="post" data-endpoint="https://api.web3forms.com/submit" data-sent="Ihre Nachricht wurde erfolgreich gesendet – wir melden uns bald!" novalidate>
+            <input type="hidden" name="access_key" value="206fa1a9-2329-4220-b079-cf2f64080fba">
+            <input type="hidden" name="subject" value="Neue Anfrage über die Website">
+            <input type="hidden" name="from_name" value="GrafFischer Website-Formular">
+            <div class="field"><label for="f-name">Name *</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Wie dürfen wir Sie ansprechen?" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Bitte geben Sie Ihren Namen ein.</p></div>
+            <div class="field"><label for="f-email">E-Mail *</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Ihre E-Mail-Adresse" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Bitte geben Sie eine E-Mail-Adresse mit @ ein.</p></div>
+            <div class="field field--full"><label for="f-subject">Betreff</label>
+              <input id="f-subject" name="betreff" type="text" autocomplete="off" placeholder="Worum geht es bei Ihrem Projekt?"></div>
+            <div class="field field--full"><label for="f-message">Nachricht *</label>
+              <textarea id="f-message" name="message" rows="4" placeholder="Erzählen Sie uns kurz, was wir für Sie tun können …" required aria-describedby="f-message-err"></textarea>
+              <p class="field__error" id="f-message-err" hidden>Bitte schreiben Sie uns eine kurze Nachricht.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Nachricht senden</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="footer__legal">
+        <a class="nav__logo" href="#top"><img src="img/logo.png" alt="GrafFischer" width="421" height="85"></a>
+        <span>© 2026 GrafFischer – Design &amp; Code von Birgit Fischer. Alle Rechte vorbehalten.</span>
+        <span><a href="https://graf-fischer.de/impressum">Impressum</a> &nbsp; <a href="https://graf-fischer.de/datenschutz">Datenschutz</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // portfolio filter: shows the works of one category
+  document.querySelectorAll('.filter button').forEach(btn => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.filter button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    document.querySelectorAll('.work > figure').forEach(fig => { fig.hidden = !(f === 'all' || fig.dataset.cat === f); });
+  }));
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
 </html>
